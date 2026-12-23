@@ -1,0 +1,98 @@
+{
+  "updated_at": "2026-12-23 11:24 JST",
+  "status": "partial_or_fallback",
+  "ranks": {
+    "gold": [
+      {
+        "rank": 1,
+        "legend": "Pathfinder",
+        "rate": 10.5,
+        "rank_diff": 0,
+        "rate_diff": 0.0
+      },
+      {
+        "rank": 2,
+        "legend": "Horizon",
+        "rate": 8.2,
+        "rank_diff": 1,
+        "rate_diff": 0.4
+      },
+      {
+        "rank": 3,
+        "legend": "Lifeline",
+        "rate": 7.9,
+        "rank_diff": -1,
+        "rate_diff": -0.2
+      }
+    ],
+    "platinum": [
+      {
+        "rank": 1,
+        "legend": "Pathfinder",
+        "rate": 10.5,
+        "rank_diff": 0,
+        "rate_diff": 0.0
+      },
+      {
+        "rank": 2,
+        "legend": "Horizon",
+        "rate": 8.2,
+        "rank_diff": 1,
+        "rate_diff": 0.4
+      },
+      {
+        "rank": 3,
+        "legend": "Lifeline",
+        "rate": 7.9,
+        "rank_diff": -1,
+        "rate_diff": -0.2
+      }
+    ],
+    "diamond": [
+      {
+        "rank": 1,
+        "legend": "Pathfinder",
+        "rate": 10.5,
+        "rank_diff": 0,
+        "rate_diff": 0.0
+      },
+      {
+        "rank": 2,
+        "legend": "Horizon",
+        "rate": 8.2,
+        "rank_diff": 1,
+        "rate_diff": 0.4
+      },
+      {
+        "rank": 3,
+        "legend": "Lifeline",
+        "rate": 7.9,
+        "rank_diff": -1,
+        "rate_diff": -0.2
+      }
+    ],
+    "masters": [
+      {
+        "rank": 1,
+        "legend": "Pathfinder",
+        "rate": 10.5,
+        "rank_diff": 0,
+        "rate_diff": 0.0
+      },
+      {
+        "rank": 2,
+        "legend": "Horizon",
+        "rate": 8.2,
+        "rank_diff": 1,
+        "rate_diff": 0.4
+      },
+      {
+        "rank": 3,
+        "legend": "Lifeline",
+        "rate": 7.9,
+        "rank_diff": -1,
+        "rate_diff": -0.2
+      }
+    ]
+  }
+}
