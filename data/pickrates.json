@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 12:14 JST",
+  "updated_at": "2026-12-23 12:22 JST",
   "status": "ok",
   "source": "Apex Legends Status (https://apexlegendsstatus.com)",
   "ranks": {
@@ -813,5 +813,13 @@
     "platinum": null,
     "diamond": null,
     "masters": null
+  },
+  "highlights": {
+    "gap": {
+      "legend": "Loba",
+      "gold": 4.8,
+      "masters": 17.3
+    },
+    "weekly": {}
   }
 }
