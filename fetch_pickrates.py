@@ -1,151 +1,168 @@
 import json
 import os
 import re
+import sys
 from datetime import datetime, timezone, timedelta
-from bs4 import BeautifulSoup
+
 from playwright.sync_api import sync_playwright
 
 DATA_DIR = "data"
 OUTPUT_FILE = os.path.join(DATA_DIR, "pickrates.json")
+BASE_URL = "https://apexlegendsstatus.com/game-stats/legends-pick-rates/"
 
 RANKS = {
-    "gold": "https://apexlegendsstatus.com/game-stats/legends-pick-rates/Gold",
-    "platinum": "https://apexlegendsstatus.com/game-stats/legends-pick-rates/Platinum",
-    "diamond": "https://apexlegendsstatus.com/game-stats/legends-pick-rates/Diamond",
-    "masters": "https://apexlegendsstatus.com/game-stats/legends-pick-rates/Masterpred",
+    "gold": BASE_URL + "Gold",
+    "platinum": BASE_URL + "Platinum",
+    "diamond": BASE_URL + "Diamond",
+    "masters": BASE_URL + "Masterpred",
 }
 
-# Apexの全レジェンド英語名リスト（ノイズ混入を防ぐための照合用）
-KNOWN_LEGENDS = [
-    "Bloodhound", "Gibraltar", "Lifeline", "Pathfinder", "Wraith",
-    "Bangalore", "Caustic", "Mirage", "Octane", "Wattson", "Crypto",
-    "Revenant", "Loba", "Rampart", "Horizon", "Fuse", "Valkyrie",
-    "Seer", "Ash", "Mad Maggie", "Newcastle", "Vantage", "Catalyst",
-    "Ballistic", "Conduit", "Alter", "Sparrow"
-]
+# これより少なければ「取得失敗」とみなす（古いサンプル3体もここで除外）
+MIN_LEGENDS = 20
 
-def load_previous_data():
-    if os.path.exists(OUTPUT_FILE):
-        try:
-            with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception as e:
-            print(f"前回データの読み込み失敗: {e}")
-    return None
 
-def parse_legends_from_html(html):
-    """描画後のHTMLからレジェンド名とピック率(%)を抽出"""
-    soup = BeautifulSoup(html, "html.parser")
-    text = soup.get_text(" ", strip=True)
+def parse_legends(text):
+    """画面の文字から「名前の行 → XX.X% の行」の組を抜き出す（新キャラも自動で対応）"""
+    lines = [s.strip() for s in text.split("\n") if s.strip()]
     found = {}
+    for name, value in zip(lines, lines[1:]):
+        m = re.fullmatch(r"(\d{1,2}(?:\.\d{1,2})?)%", value)
+        if m and re.fullmatch(r"[A-Z][A-Za-z' .\-]{1,20}", name):
+            found.setdefault(name, float(m.group(1)))
 
-    for legend in KNOWN_LEGENDS:
-        # レジェンド名の直後（最大60文字以内）にある "XX.X%" を抽出
-        pattern = rf"\b{re.escape(legend)}\b.{{0,60}}?(\d{{1,2}}(?:\.\d{{1,2}})?)\s*%"
-        match = re.search(pattern, text, re.IGNORECASE)
-        if match:
-            rate = float(match.group(1))
-            # ピック率としてあり得ない値（0% や 50%超など）は除外
-            if 0.1 <= rate <= 50.0:
-                found[legend] = rate
+    # 数が足りない・合計が100%から大きくズレる場合は、読み取りミスとして捨てる
+    total = sum(found.values())
+    if len(found) < MIN_LEGENDS or not 90 <= total <= 110:
+        print(f"  抽出結果が不自然です（{len(found)}体 / 合計{total:.1f}%）")
+        return None
 
-    legends = [{"legend": name, "rate": rate} for name, rate in found.items()]
-    legends.sort(key=lambda x: x["rate"], reverse=True)
-    for idx, item in enumerate(legends, start=1):
-        item["rank"] = idx
+    ordered = sorted(found.items(), key=lambda x: x[1], reverse=True)
+    return [{"rank": i, "legend": n, "rate": r} for i, (n, r) in enumerate(ordered, 1)]
 
-    return legends if len(legends) >= 5 else None
 
 def fetch_all_ranks():
     results = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-        )
-        page = context.new_page()
+        page = browser.new_page(locale="en-US")
 
-        for rank_key, url in RANKS.items():
-            print(f"取得中 (Playwright): {rank_key} -> {url}")
+        for key, url in RANKS.items():
+            print(f"取得中: {key} -> {url}")
+            results[key] = None
             try:
-                page.goto(url, wait_until="domcontentloaded", timeout=30000)
-                # JavaScriptによる描画・データ読み込みを待機
-                page.wait_for_timeout(5000)
-                html = page.content()
-                parsed = parse_legends_from_html(html)
-                if parsed:
-                    print(f"  成功: {len(parsed)} 体のデータを取得")
-                    results[rank_key] = parsed
-                else:
-                    print(f"  警告: {rank_key} のHTMLからレジェンドデータを抽出できませんでした（HTML長: {len(html)}）")
-                    results[rank_key] = None
+                res = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                status = res.status if res else None
+                if status and status >= 400:
+                    print(f"  サイト側がアクセスを受け付けませんでした（HTTP {status}）")
+                    continue
+                # レジェンドのカードが描画されるまで待つ
+                page.wait_for_function(
+                    "n => (document.body.innerText.match(/^\\s*\\d{1,2}(\\.\\d+)?%\\s*$/gm) || []).length >= n",
+                    arg=MIN_LEGENDS,
+                    timeout=45000,
+                )
+                results[key] = parse_legends(page.inner_text("body"))
+                if results[key]:
+                    print(f"  成功: {len(results[key])}体")
             except Exception as e:
-                print(f"  エラー ({rank_key}): {e}")
-                results[rank_key] = None
+                print(f"  エラー: {e}")
+                try:
+                    print(f"  ページ名: {page.title()}")
+                except Exception:
+                    pass
+            page.wait_for_timeout(3000)  # 相手サーバーへの配慮で少し間を空ける
 
         browser.close()
+
+    # 2つのランク帯が完全に同じ数字なら、絞り込みが効いていないので失敗扱い
+    seen = {}
+    for key, rows in results.items():
+        if not rows:
+            continue
+        signature = tuple((r["legend"], r["rate"]) for r in rows)
+        if signature in seen:
+            print(f"  {key} と {seen[signature]} が同一データのため {key} を破棄します")
+            results[key] = None
+        else:
+            seen[signature] = key
     return results
 
-def calculate_diff(current_list, prev_list):
-    prev_map = {item["legend"]: item for item in prev_list} if prev_list else {}
-    result = []
-    for item in current_list:
-        name = item["legend"]
-        if name in prev_map:
-            prev_item = prev_map[name]
-            rank_diff = prev_item["rank"] - item["rank"]
-            rate_diff = round(item["rate"] - prev_item["rate"], 2)
-        else:
-            rank_diff = 0
-            rate_diff = 0.0
 
-        result.append({
-            "rank": item["rank"],
-            "legend": name,
-            "rate": item["rate"],
-            "rank_diff": rank_diff,
-            "rate_diff": rate_diff,
-        })
-    return result
+def load_previous():
+    try:
+        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        print(f"前回データなし: {e}")
+        return {}
 
-def main():
-    os.makedirs(DATA_DIR, exist_ok=True)
-    prev_data = load_previous_data()
 
-    jst = timezone(timedelta(hours=9))
-    now_str = datetime.now(jst).strftime("%Y-%m-%d %H:%M JST")
-
-    fetched_map = fetch_all_ranks()
-    new_ranks = {}
-    success_count = 0
-
-    for rank_key in RANKS.keys():
-        fetched = fetched_map.get(rank_key)
-        prev_list = prev_data["ranks"].get(rank_key) if prev_data and "ranks" in prev_data else None
-
-        if fetched:
-            new_ranks[rank_key] = calculate_diff(fetched, prev_list)
-            success_count += 1
-        elif prev_list:
-            print(f"警告: {rank_key} の取得に失敗したため前回データを保持します。")
-            new_ranks[rank_key] = prev_list
-        else:
-            new_ranks[rank_key] = [
-                {"rank": 1, "legend": "Pathfinder", "rate": 10.5, "rank_diff": 0, "rate_diff": 0.0},
-                {"rank": 2, "legend": "Horizon", "rate": 8.2, "rank_diff": 1, "rate_diff": 0.4},
-                {"rank": 3, "legend": "Lifeline", "rate": 7.9, "rank_diff": -1, "rate_diff": -0.2},
-            ]
-
-    output = {
-        "updated_at": now_str,
-        "status": "ok" if success_count == len(RANKS) else "partial_or_fallback",
-        "ranks": new_ranks,
+def build_output(prev, fetched, now):
+    """新旧データをまとめる。出せない場合は None（ファイルを書き換えない）"""
+    today = now.strftime("%Y-%m-%d")
+    out = {
+        "updated_at": now.strftime("%Y-%m-%d %H:%M JST"),
+        "status": "ok",
+        "source": "Apex Legends Status (https://apexlegendsstatus.com)",
+        "ranks": {},
+        "data_dates": {},
+        "baseline": {},
+        "baseline_dates": {},
     }
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
+    if not any(fetched.values()):
+        return None
 
-    print(f"完了: {OUTPUT_FILE} を更新しました (成功: {success_count}/{len(RANKS)})")
+    for key in RANKS:
+        old = prev.get("ranks", {}).get(key) or []
+        if len(old) < MIN_LEGENDS:
+            old = []
+        old_date = prev.get("data_dates", {}).get(key)
+        base = prev.get("baseline", {}).get(key, {})
+        base_date = prev.get("baseline_dates", {}).get(key)
+        rows = fetched.get(key)
+
+        if rows:
+            # 日付が変わったときだけ比較元を入れ替える（同じ日の再実行で前日比が消えない）
+            if old and old_date != today:
+                base = {r["legend"]: {"rank": r["rank"], "rate": r["rate"]} for r in old}
+                base_date = old_date
+            for r in rows:
+                b = base.get(r["legend"])
+                r["rank_diff"] = b["rank"] - r["rank"] if b else 0
+                r["rate_diff"] = round(r["rate"] - b["rate"], 2) if b else 0.0
+            out["ranks"][key] = rows
+            out["data_dates"][key] = today
+        elif old:
+            print(f"警告: {key} は前回データを保持します")
+            out["status"] = "partial_or_fallback"
+            out["ranks"][key] = old
+            out["data_dates"][key] = old_date
+        else:
+            print(f"{key} は今回も前回も実データがありません")
+            return None
+
+        out["baseline"][key] = base
+        out["baseline_dates"][key] = base_date
+    return out
+
+
+def main():
+    now = datetime.now(timezone(timedelta(hours=9)))
+    fetched = fetch_all_ranks()
+    out = build_output(load_previous(), fetched, now)
+
+    if out is None:
+        print("取得失敗のため、データは書き換えずに終了します")
+        sys.exit(1)  # 赤×にしてGitHubから通知が届くようにする
+
+    os.makedirs(DATA_DIR, exist_ok=True)
+    tmp = OUTPUT_FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, OUTPUT_FILE)
+    print(f"完了: {OUTPUT_FILE}（{out['status']}）")
+
 
 if __name__ == "__main__":
     main()
