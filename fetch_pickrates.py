@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 DATA_DIR = "data"
 OUTPUT_FILE = os.path.join(DATA_DIR, "pickrates.json")
+HISTORY_FILE = os.path.join(DATA_DIR, "history.json")
 BASE_URL = "https://apexlegendsstatus.com/game-stats/legends-pick-rates/"
 
 RANKS = {
@@ -147,6 +148,30 @@ def build_output(prev, fetched, now):
     return out
 
 
+def load_history():
+    # ファイルが壊れている場合はここで止める（過去の記録を空で上書きしないため）
+    if not os.path.exists(HISTORY_FILE):
+        return {}
+    with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def add_history(history, out):
+    """今日実際に取得できたランク帯だけを「日付 → キャラ → ピック率」で記録する"""
+    today = out["updated_at"][:10]
+    for key, rows in out["ranks"].items():
+        if out["data_dates"][key] == today:
+            history.setdefault(key, {})[today] = {r["legend"]: r["rate"] for r in rows}
+    return history
+
+
+def save_json(path, data, **options):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, **options)
+    os.replace(tmp, path)
+
+
 def main():
     now = datetime.now(timezone(timedelta(hours=9)))
     fetched = fetch_all_ranks()
@@ -156,11 +181,10 @@ def main():
         print("取得失敗のため、データは書き換えずに終了します")
         sys.exit(1)  # 赤×にしてGitHubから通知が届くようにする
 
+    history = add_history(load_history(), out)
     os.makedirs(DATA_DIR, exist_ok=True)
-    tmp = OUTPUT_FILE + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
-    os.replace(tmp, OUTPUT_FILE)
+    save_json(OUTPUT_FILE, out, indent=2)
+    save_json(HISTORY_FILE, history, separators=(",", ":"))
     print(f"完了: {OUTPUT_FILE}（{out['status']}）")
 
 
