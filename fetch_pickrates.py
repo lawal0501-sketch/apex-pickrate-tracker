@@ -165,6 +165,42 @@ def add_history(history, out):
     return history
 
 
+def build_highlights(history, out):
+    """「今週の注目」用のデータ。材料がそろわない項目は入れない"""
+    today = out["updated_at"][:10]
+    day = datetime.strptime(today, "%Y-%m-%d")
+    result = {"gap": None, "weekly": {}}
+
+    # ゴールドとマスター帯で差が一番大きいキャラ
+    if all(out["data_dates"][k] == today for k in ("gold", "masters")):
+        gold = history["gold"][today]
+        masters = history["masters"][today]
+        common = [n for n in gold if n in masters]
+        if common:
+            name = max(common, key=lambda n: abs(masters[n] - gold[n]))
+            result["gap"] = {"legend": name, "gold": gold[name], "masters": masters[name]}
+
+    # 7日前との比較（その日が失敗していたら、最大10日前までさかのぼる）
+    for key, days in history.items():
+        if today not in days:
+            continue
+        since = next((d for d in ((day - timedelta(n)).strftime("%Y-%m-%d") for n in range(7, 11)) if d in days), None)
+        if since is None:
+            continue
+        diffs = {n: round(r - days[since][n], 2) for n, r in days[today].items() if n in days[since]}
+        if not diffs:
+            continue
+        week = {"since": since}
+        up = max(diffs, key=diffs.get)
+        down = min(diffs, key=diffs.get)
+        if diffs[up] > 0:
+            week["up"] = {"legend": up, "diff": diffs[up]}
+        if diffs[down] < 0:
+            week["down"] = {"legend": down, "diff": diffs[down]}
+        result["weekly"][key] = week
+    return result
+
+
 def save_json(path, data, **options):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
@@ -182,6 +218,7 @@ def main():
         sys.exit(1)  # 赤×にしてGitHubから通知が届くようにする
 
     history = add_history(load_history(), out)
+    out["highlights"] = build_highlights(history, out)
     os.makedirs(DATA_DIR, exist_ok=True)
     save_json(OUTPUT_FILE, out, indent=2)
     save_json(HISTORY_FILE, history, separators=(",", ":"))
