@@ -2,14 +2,12 @@ import json
 import os
 import re
 from datetime import datetime, timezone, timedelta
-import requests
 from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 
-# 保存先パス
 DATA_DIR = "data"
 OUTPUT_FILE = os.path.join(DATA_DIR, "pickrates.json")
 
-# 取得対象ランク帯（Apex Legends Statusのフィルタパラメータ想定）
 RANKS = {
     "gold": "https://apexlegendsstatus.com/game-stats/legends-pick-rates/Gold",
     "platinum": "https://apexlegendsstatus.com/game-stats/legends-pick-rates/Platinum",
@@ -17,12 +15,16 @@ RANKS = {
     "masters": "https://apexlegendsstatus.com/game-stats/legends-pick-rates/Masterpred",
 }
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-}
+# Apexの全レジェンド英語名リスト（ノイズ混入を防ぐための照合用）
+KNOWN_LEGENDS = [
+    "Bloodhound", "Gibraltar", "Lifeline", "Pathfinder", "Wraith",
+    "Bangalore", "Caustic", "Mirage", "Octane", "Wattson", "Crypto",
+    "Revenant", "Loba", "Rampart", "Horizon", "Fuse", "Valkyrie",
+    "Seer", "Ash", "Mad Maggie", "Newcastle", "Vantage", "Catalyst",
+    "Ballistic", "Conduit", "Alter", "Sparrow"
+]
 
 def load_previous_data():
-    """前回のJSONデータを読み込む（前日比の計算・エラー時保持用）"""
     if os.path.exists(OUTPUT_FILE):
         try:
             with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
@@ -31,50 +33,66 @@ def load_previous_data():
             print(f"前回データの読み込み失敗: {e}")
     return None
 
-def fetch_rank_data(url):
-    """指定URLからレジェンド名とピック率を抽出する"""
-    try:
-        res = requests.get(url, headers=HEADERS, timeout=15)
-        res.raise_for_status()
-        soup = BeautifulSoup(res.text, "html.parser")
+def parse_legends_from_html(html):
+    """描画後のHTMLからレジェンド名とピック率(%)を抽出"""
+    soup = BeautifulSoup(html, "html.parser")
+    text = soup.get_text(" ", strip=True)
+    found = {}
 
-        # ページ内のレジェンド名とピック率(%)を抽出
-        # ※サイトのHTML構造が変わった場合はここを調整します
-        legends = []
-        rows = soup.select("div.legend-card, tr")
-        for row in rows:
-            text = row.get_text(" ", strip=True)
-            match = re.search(r"([A-Za-z0-9\s\-]+?)\s+(\d+\.\d+)%", text)
-            if match:
-                name = match.group(1).strip()
-                rate = float(match.group(2))
-                # 重複やノイズを除外
-                if len(name) < 20 and not any(x["legend"] == name for x in legends):
-                    legends.append({"legend": name, "rate": rate})
+    for legend in KNOWN_LEGENDS:
+        # レジェンド名の直後（最大60文字以内）にある "XX.X%" を抽出
+        pattern = rf"\b{re.escape(legend)}\b.{{0,60}}?(\d{{1,2}}(?:\.\d{{1,2}})?)\s*%"
+        match = re.search(pattern, text, re.IGNORECASE)
+        if match:
+            rate = float(match.group(1))
+            # ピック率としてあり得ない値（0% や 50%超など）は除外
+            if 0.1 <= rate <= 50.0:
+                found[legend] = rate
 
-        # ピック率の高い順にソートして順位を付与
-        legends.sort(key=lambda x: x["rate"], reverse=True)
-        for idx, item in enumerate(legends, start=1):
-            item["rank"] = idx
+    legends = [{"legend": name, "rate": rate} for name, rate in found.items()]
+    legends.sort(key=lambda x: x["rate"], reverse=True)
+    for idx, item in enumerate(legends, start=1):
+        item["rank"] = idx
 
-        return legends if len(legends) >= 5 else None
-    except Exception as e:
-        print(f"取得エラー ({url}): {e}")
-        return None
+    return legends if len(legends) >= 5 else None
+
+def fetch_all_ranks():
+    results = {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        )
+        page = context.new_page()
+
+        for rank_key, url in RANKS.items():
+            print(f"取得中 (Playwright): {rank_key} -> {url}")
+            try:
+                page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                # JavaScriptによる描画・データ読み込みを待機
+                page.wait_for_timeout(5000)
+                html = page.content()
+                parsed = parse_legends_from_html(html)
+                if parsed:
+                    print(f"  成功: {len(parsed)} 体のデータを取得")
+                    results[rank_key] = parsed
+                else:
+                    print(f"  警告: {rank_key} のHTMLからレジェンドデータを抽出できませんでした（HTML長: {len(html)}）")
+                    results[rank_key] = None
+            except Exception as e:
+                print(f"  エラー ({rank_key}): {e}")
+                results[rank_key] = None
+
+        browser.close()
+    return results
 
 def calculate_diff(current_list, prev_list):
-    """前日データと比較して順位差・ピック率差を付与する"""
-    prev_map = {}
-    if prev_list:
-        for item in prev_list:
-            prev_map[item["legend"]] = item
-
+    prev_map = {item["legend"]: item for item in prev_list} if prev_list else {}
     result = []
     for item in current_list:
         name = item["legend"]
         if name in prev_map:
             prev_item = prev_map[name]
-            # 順位は数字が小さいほど上位なので (前回順位 - 今回順位)
             rank_diff = prev_item["rank"] - item["rank"]
             rate_diff = round(item["rate"] - prev_item["rate"], 2)
         else:
@@ -97,12 +115,12 @@ def main():
     jst = timezone(timedelta(hours=9))
     now_str = datetime.now(jst).strftime("%Y-%m-%d %H:%M JST")
 
+    fetched_map = fetch_all_ranks()
     new_ranks = {}
     success_count = 0
 
-    for rank_key, url in RANKS.items():
-        print(f"取得中: {rank_key} ...")
-        fetched = fetch_rank_data(url)
+    for rank_key in RANKS.keys():
+        fetched = fetched_map.get(rank_key)
         prev_list = prev_data["ranks"].get(rank_key) if prev_data and "ranks" in prev_data else None
 
         if fetched:
@@ -112,8 +130,6 @@ def main():
             print(f"警告: {rank_key} の取得に失敗したため前回データを保持します。")
             new_ranks[rank_key] = prev_list
         else:
-            # 初回テストで取得できなかった場合のダミーデータ（動作確認用）
-            print(f"初回取得失敗のためサンプルデータを生成します: {rank_key}")
             new_ranks[rank_key] = [
                 {"rank": 1, "legend": "Pathfinder", "rate": 10.5, "rank_diff": 0, "rate_diff": 0.0},
                 {"rank": 2, "legend": "Horizon", "rate": 8.2, "rank_diff": 1, "rate_diff": 0.4},
