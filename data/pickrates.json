@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 06:24 JST",
+  "updated_at": "2026-12-28 06:25 JST",
   "status": "ok",
   "source": "Apex Legends Status (https://apexlegendsstatus.com)",
   "ranks": {
@@ -14,9 +14,9 @@
       {
         "rank": 2,
         "legend": "Octane",
-        "rate": 8.3,
+        "rate": 8.4,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": 0.1
       },
       {
         "rank": 3,
@@ -28,9 +28,9 @@
       {
         "rank": 4,
         "legend": "Lifeline",
-        "rate": 6.0,
+        "rate": 5.9,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": -0.1
       },
       {
         "rank": 5,
@@ -43,29 +43,29 @@
         "rank": 6,
         "legend": "Loba",
         "rate": 4.9,
-        "rank_diff": 1,
-        "rate_diff": 0.1
+        "rank_diff": 0,
+        "rate_diff": 0.0
       },
       {
         "rank": 7,
         "legend": "Bangalore",
         "rate": 4.8,
-        "rank_diff": -1,
+        "rank_diff": 0,
         "rate_diff": 0.0
       },
       {
         "rank": 8,
         "legend": "Fuse",
-        "rate": 4.6,
+        "rate": 4.7,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": 0.1
       },
       {
         "rank": 9,
         "legend": "Vantage",
-        "rate": 4.6,
+        "rate": 4.7,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": 0.1
       },
       {
         "rank": 10,
@@ -91,9 +91,9 @@
       {
         "rank": 13,
         "legend": "Conduit",
-        "rate": 3.0,
+        "rate": 2.9,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": -0.1
       },
       {
         "rank": 14,
@@ -121,53 +121,53 @@
         "legend": "Ash",
         "rate": 2.6,
         "rank_diff": 0,
-        "rate_diff": -0.1
+        "rate_diff": 0.0
       },
       {
         "rank": 18,
-        "legend": "Axle",
+        "legend": "Seer",
         "rate": 2.5,
-        "rank_diff": 0,
-        "rate_diff": -0.1
+        "rank_diff": 1,
+        "rate_diff": 0.0
       },
       {
         "rank": 19,
-        "legend": "Seer",
+        "legend": "Axle",
         "rate": 2.5,
-        "rank_diff": 0,
+        "rank_diff": -1,
         "rate_diff": 0.0
       },
       {
         "rank": 20,
         "legend": "Mirage",
-        "rate": 2.3,
+        "rate": 2.4,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": 0.1
       },
       {
         "rank": 21,
         "legend": "Wattson",
-        "rate": 2.3,
+        "rate": 2.2,
         "rank_diff": 0,
-        "rate_diff": 0.1
+        "rate_diff": -0.1
       },
       {
         "rank": 22,
         "legend": "Crypto",
         "rate": 1.5,
         "rank_diff": 0,
-        "rate_diff": -0.1
+        "rate_diff": 0.0
       },
       {
         "rank": 23,
-        "legend": "Rampart",
+        "legend": "Horizon",
         "rate": 1.5,
         "rank_diff": 1,
-        "rate_diff": 0.1
+        "rate_diff": 0.0
       },
       {
         "rank": 24,
-        "legend": "Horizon",
+        "legend": "Rampart",
         "rate": 1.5,
         "rank_diff": -1,
         "rate_diff": 0.0
@@ -184,7 +184,7 @@
         "legend": "Newcastle",
         "rate": 1.2,
         "rank_diff": 0,
-        "rate_diff": 0.1
+        "rate_diff": 0.0
       },
       {
         "rank": 27,
@@ -214,14 +214,14 @@
         "legend": "Mad Maggie",
         "rate": 9.1,
         "rank_diff": 0,
-        "rate_diff": -0.1
+        "rate_diff": 0.0
       },
       {
         "rank": 3,
         "legend": "Octane",
-        "rate": 7.4,
+        "rate": 7.3,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": -0.1
       },
       {
         "rank": 4,
@@ -240,9 +240,9 @@
       {
         "rank": 6,
         "legend": "Revenant",
-        "rate": 5.0,
+        "rate": 4.9,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": -0.1
       },
       {
         "rank": 7,
@@ -256,14 +256,14 @@
         "legend": "Vantage",
         "rate": 4.3,
         "rank_diff": 0,
-        "rate_diff": 0.1
+        "rate_diff": 0.0
       },
       {
         "rank": 9,
         "legend": "Lifeline",
         "rate": 4.1,
         "rank_diff": 0,
-        "rate_diff": 0.1
+        "rate_diff": 0.0
       },
       {
         "rank": 10,
@@ -276,14 +276,14 @@
         "rank": 11,
         "legend": "Conduit",
         "rate": 3.2,
-        "rank_diff": 1,
+        "rank_diff": 0,
         "rate_diff": 0.0
       },
       {
         "rank": 12,
         "legend": "Alter",
-        "rate": 3.2,
-        "rank_diff": -1,
+        "rate": 3.1,
+        "rank_diff": 0,
         "rate_diff": -0.1
       },
       {
@@ -291,28 +291,28 @@
         "legend": "Sparrow",
         "rate": 3.0,
         "rank_diff": 0,
-        "rate_diff": 0.1
+        "rate_diff": 0.0
       },
       {
         "rank": 14,
         "legend": "Gibraltar",
         "rate": 2.8,
         "rank_diff": 0,
-        "rate_diff": 0.1
+        "rate_diff": 0.0
       },
       {
         "rank": 15,
         "legend": "Caustic",
         "rate": 2.6,
-        "rank_diff": 1,
+        "rank_diff": 0,
         "rate_diff": 0.0
       },
       {
         "rank": 16,
         "legend": "Seer",
         "rate": 2.6,
-        "rank_diff": -1,
-        "rate_diff": -0.1
+        "rank_diff": 0,
+        "rate_diff": 0.0
       },
       {
         "rank": 17,
@@ -332,22 +332,22 @@
         "rank": 19,
         "legend": "Valkyrie",
         "rate": 1.9,
-        "rank_diff": 1,
+        "rank_diff": 0,
         "rate_diff": 0.0
       },
       {
         "rank": 20,
         "legend": "Ash",
         "rate": 1.9,
-        "rank_diff": -1,
+        "rank_diff": 0,
         "rate_diff": 0.0
       },
       {
         "rank": 21,
         "legend": "Mirage",
-        "rate": 1.8,
+        "rate": 1.9,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": 0.1
       },
       {
         "rank": 22,
@@ -358,16 +358,16 @@
       },
       {
         "rank": 23,
-        "legend": "Crypto",
+        "legend": "Horizon",
         "rate": 1.5,
-        "rank_diff": 0,
-        "rate_diff": 0.0
+        "rank_diff": 1,
+        "rate_diff": 0.1
       },
       {
         "rank": 24,
-        "legend": "Horizon",
-        "rate": 1.4,
-        "rank_diff": 0,
+        "legend": "Crypto",
+        "rate": 1.5,
+        "rank_diff": -1,
         "rate_diff": 0.0
       },
       {
@@ -380,9 +380,9 @@
       {
         "rank": 26,
         "legend": "Newcastle",
-        "rate": 0.9,
+        "rate": 1.0,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": 0.1
       },
       {
         "rank": 27,
@@ -394,37 +394,37 @@
       {
         "rank": 28,
         "legend": "Ballistic",
-        "rate": 0.4,
+        "rate": 0.5,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": 0.1
       }
     ],
     "diamond": [
       {
         "rank": 1,
         "legend": "Pathfinder",
-        "rate": 18.1,
+        "rate": 17.9,
         "rank_diff": 0,
         "rate_diff": -0.2
       },
       {
         "rank": 2,
         "legend": "Loba",
-        "rate": 11.3,
+        "rate": 11.2,
         "rank_diff": 0,
-        "rate_diff": -0.2
+        "rate_diff": -0.1
       },
       {
         "rank": 3,
         "legend": "Mad Maggie",
-        "rate": 9.3,
+        "rate": 9.1,
         "rank_diff": 0,
         "rate_diff": -0.2
       },
       {
         "rank": 4,
         "legend": "Revenant",
-        "rate": 8.1,
+        "rate": 8.0,
         "rank_diff": 0,
         "rate_diff": -0.1
       },
@@ -445,30 +445,30 @@
       {
         "rank": 7,
         "legend": "Wraith",
-        "rate": 3.8,
-        "rank_diff": 1,
-        "rate_diff": 0.1
+        "rate": 4.0,
+        "rank_diff": 0,
+        "rate_diff": 0.2
       },
       {
         "rank": 8,
         "legend": "Alter",
-        "rate": 3.8,
-        "rank_diff": -1,
-        "rate_diff": -0.1
+        "rate": 3.6,
+        "rank_diff": 0,
+        "rate_diff": -0.2
       },
       {
         "rank": 9,
         "legend": "Gibraltar",
-        "rate": 3.1,
+        "rate": 3.2,
         "rank_diff": 0,
         "rate_diff": 0.1
       },
       {
         "rank": 10,
         "legend": "Conduit",
-        "rate": 3.0,
+        "rate": 2.9,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": -0.1
       },
       {
         "rank": 11,
@@ -479,58 +479,58 @@
       },
       {
         "rank": 12,
-        "legend": "Lifeline",
-        "rate": 2.3,
-        "rank_diff": 0,
-        "rate_diff": 0.1
+        "legend": "Sparrow",
+        "rate": 2.4,
+        "rank_diff": 1,
+        "rate_diff": 0.2
       },
       {
         "rank": 13,
-        "legend": "Sparrow",
-        "rate": 2.2,
-        "rank_diff": 0,
-        "rate_diff": 0.0
+        "legend": "Lifeline",
+        "rate": 2.4,
+        "rank_diff": -1,
+        "rate_diff": 0.1
       },
       {
         "rank": 14,
         "legend": "Vantage",
         "rate": 2.2,
-        "rank_diff": 1,
-        "rate_diff": 0.1
-      },
-      {
-        "rank": 15,
-        "legend": "Seer",
-        "rate": 2.2,
-        "rank_diff": -1,
-        "rate_diff": 0.0
-      },
-      {
-        "rank": 16,
-        "legend": "Horizon",
-        "rate": 1.7,
         "rank_diff": 0,
         "rate_diff": 0.0
       },
       {
-        "rank": 17,
+        "rank": 15,
+        "legend": "Seer",
+        "rate": 2.1,
+        "rank_diff": 0,
+        "rate_diff": -0.1
+      },
+      {
+        "rank": 16,
         "legend": "Fuse",
-        "rate": 1.7,
-        "rank_diff": 2,
+        "rate": 1.8,
+        "rank_diff": 1,
         "rate_diff": 0.1
+      },
+      {
+        "rank": 17,
+        "legend": "Horizon",
+        "rate": 1.7,
+        "rank_diff": -1,
+        "rate_diff": 0.0
       },
       {
         "rank": 18,
         "legend": "Caustic",
-        "rate": 1.6,
-        "rank_diff": -1,
-        "rate_diff": 0.0
+        "rate": 1.7,
+        "rank_diff": 0,
+        "rate_diff": 0.1
       },
       {
         "rank": 19,
         "legend": "Wattson",
         "rate": 1.6,
-        "rank_diff": -1,
+        "rank_diff": 0,
         "rate_diff": 0.0
       },
       {
@@ -538,27 +538,27 @@
         "legend": "Valkyrie",
         "rate": 1.5,
         "rank_diff": 0,
-        "rate_diff": 0.1
+        "rate_diff": 0.0
       },
       {
         "rank": 21,
         "legend": "Crypto",
         "rate": 1.4,
         "rank_diff": 0,
-        "rate_diff": 0.1
-      },
-      {
-        "rank": 22,
-        "legend": "Catalyst",
-        "rate": 1.2,
-        "rank_diff": 0,
         "rate_diff": 0.0
       },
       {
-        "rank": 23,
+        "rank": 22,
         "legend": "Ash",
+        "rate": 1.3,
+        "rank_diff": 1,
+        "rate_diff": 0.1
+      },
+      {
+        "rank": 23,
+        "legend": "Catalyst",
         "rate": 1.2,
-        "rank_diff": 0,
+        "rank_diff": -1,
         "rate_diff": 0.0
       },
       {
@@ -578,16 +578,16 @@
       {
         "rank": 26,
         "legend": "Newcastle",
-        "rate": 0.6,
+        "rate": 0.7,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": 0.1
       },
       {
         "rank": 27,
         "legend": "Bloodhound",
-        "rate": 0.3,
+        "rate": 0.4,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": 0.1
       },
       {
         "rank": 28,
@@ -601,184 +601,184 @@
       {
         "rank": 1,
         "legend": "Pathfinder",
-        "rate": 20.3,
-        "rank_diff": 0,
-        "rate_diff": 0.8
-      },
-      {
-        "rank": 2,
-        "legend": "Loba",
-        "rate": 17.3,
-        "rank_diff": 0,
-        "rate_diff": -0.2
-      },
-      {
-        "rank": 3,
-        "legend": "Revenant",
-        "rate": 12.3,
-        "rank_diff": 0,
-        "rate_diff": -0.3
-      },
-      {
-        "rank": 4,
-        "legend": "Octane",
-        "rate": 11.1,
-        "rank_diff": 0,
-        "rate_diff": 0.0
-      },
-      {
-        "rank": 5,
-        "legend": "Mad Maggie",
-        "rate": 5.7,
+        "rate": 19.7,
         "rank_diff": 0,
         "rate_diff": -0.6
       },
       {
+        "rank": 2,
+        "legend": "Loba",
+        "rate": 16.8,
+        "rank_diff": 0,
+        "rate_diff": -0.5
+      },
+      {
+        "rank": 3,
+        "legend": "Revenant",
+        "rate": 12.4,
+        "rank_diff": 0,
+        "rate_diff": 0.1
+      },
+      {
+        "rank": 4,
+        "legend": "Octane",
+        "rate": 11.4,
+        "rank_diff": 0,
+        "rate_diff": 0.3
+      },
+      {
+        "rank": 5,
+        "legend": "Mad Maggie",
+        "rate": 6.0,
+        "rank_diff": 0,
+        "rate_diff": 0.3
+      },
+      {
         "rank": 6,
-        "legend": "Horizon",
-        "rate": 3.9,
+        "legend": "Bangalore",
+        "rate": 4.0,
         "rank_diff": 1,
         "rate_diff": 0.1
       },
       {
         "rank": 7,
-        "legend": "Bangalore",
-        "rate": 3.9,
+        "legend": "Horizon",
+        "rate": 3.7,
         "rank_diff": -1,
-        "rate_diff": 0.0
+        "rate_diff": -0.2
       },
       {
         "rank": 8,
         "legend": "Alter",
-        "rate": 3.4,
+        "rate": 3.3,
         "rank_diff": 0,
-        "rate_diff": 0.0
+        "rate_diff": -0.1
       },
       {
         "rank": 9,
         "legend": "Gibraltar",
-        "rate": 3.0,
+        "rate": 3.1,
         "rank_diff": 0,
-        "rate_diff": -0.1
+        "rate_diff": 0.1
       },
       {
         "rank": 10,
         "legend": "Wraith",
-        "rate": 2.8,
+        "rate": 2.9,
         "rank_diff": 0,
-        "rate_diff": -0.1
+        "rate_diff": 0.1
       },
       {
         "rank": 11,
         "legend": "Vantage",
         "rate": 1.8,
-        "rank_diff": 1,
-        "rate_diff": 0.1
+        "rank_diff": 0,
+        "rate_diff": 0.0
       },
       {
         "rank": 12,
         "legend": "Axle",
         "rate": 1.7,
-        "rank_diff": -1,
+        "rank_diff": 0,
         "rate_diff": 0.0
       },
       {
         "rank": 13,
         "legend": "Seer",
-        "rate": 1.6,
+        "rate": 1.7,
         "rank_diff": 0,
         "rate_diff": 0.1
       },
       {
         "rank": 14,
-        "legend": "Crypto",
+        "legend": "Lifeline",
         "rate": 1.4,
-        "rank_diff": 0,
-        "rate_diff": 0.0
+        "rank_diff": 3,
+        "rate_diff": 0.2
       },
       {
         "rank": 15,
-        "legend": "Conduit",
+        "legend": "Crypto",
+        "rate": 1.4,
+        "rank_diff": -1,
+        "rate_diff": 0.0
+      },
+      {
+        "rank": 16,
+        "legend": "Sparrow",
         "rate": 1.3,
         "rank_diff": 0,
         "rate_diff": 0.1
       },
       {
-        "rank": 16,
-        "legend": "Sparrow",
-        "rate": 1.2,
-        "rank_diff": 0,
-        "rate_diff": 0.0
-      },
-      {
         "rank": 17,
-        "legend": "Lifeline",
-        "rate": 1.2,
-        "rank_diff": 0,
-        "rate_diff": 0.0
+        "legend": "Valkyrie",
+        "rate": 1.3,
+        "rank_diff": 1,
+        "rate_diff": 0.2
       },
       {
         "rank": 18,
-        "legend": "Valkyrie",
+        "legend": "Conduit",
         "rate": 1.1,
-        "rank_diff": 0,
-        "rate_diff": -0.1
+        "rank_diff": -3,
+        "rate_diff": -0.2
       },
       {
         "rank": 19,
         "legend": "Catalyst",
-        "rate": 0.9,
+        "rate": 0.8,
         "rank_diff": 0,
-        "rate_diff": 0.1
+        "rate_diff": -0.1
       },
       {
         "rank": 20,
         "legend": "Caustic",
-        "rate": 0.6,
+        "rate": 0.7,
         "rank_diff": 0,
-        "rate_diff": -0.1
+        "rate_diff": 0.1
       },
       {
         "rank": 21,
         "legend": "Ash",
         "rate": 0.6,
-        "rank_diff": 1,
+        "rank_diff": 0,
         "rate_diff": 0.0
       },
       {
         "rank": 22,
         "legend": "Wattson",
         "rate": 0.6,
-        "rank_diff": 1,
-        "rate_diff": 0.1
+        "rank_diff": 0,
+        "rate_diff": 0.0
       },
       {
         "rank": 23,
-        "legend": "Newcastle",
+        "legend": "Fuse",
         "rate": 0.5,
-        "rank_diff": 2,
-        "rate_diff": 0.1
+        "rank_diff": 1,
+        "rate_diff": 0.0
       },
       {
         "rank": 24,
-        "legend": "Fuse",
+        "legend": "Newcastle",
         "rate": 0.5,
-        "rank_diff": -3,
-        "rate_diff": -0.1
+        "rank_diff": -1,
+        "rate_diff": 0.0
       },
       {
         "rank": 25,
         "legend": "Mirage",
         "rate": 0.5,
-        "rank_diff": -1,
-        "rate_diff": 0.1
+        "rank_diff": 0,
+        "rate_diff": 0.0
       },
       {
         "rank": 26,
         "legend": "Rampart",
-        "rate": 0.4,
+        "rate": 0.3,
         "rank_diff": 0,
-        "rate_diff": 0.1
+        "rate_diff": -0.1
       },
       {
         "rank": 27,
@@ -797,10 +797,10 @@
     ]
   },
   "data_dates": {
-    "gold": "2026-12-27",
-    "platinum": "2026-12-27",
-    "diamond": "2026-12-27",
-    "masters": "2026-12-27"
+    "gold": "2026-12-28",
+    "platinum": "2026-12-28",
+    "diamond": "2026-12-28",
+    "masters": "2026-12-28"
   },
   "baseline": {
     "gold": {
@@ -824,11 +824,11 @@
         "rank": 5,
         "rate": 5.4
       },
-      "Bangalore": {
-        "rank": 6,
-        "rate": 4.8
-      },
       "Loba": {
+        "rank": 6,
+        "rate": 4.9
+      },
+      "Bangalore": {
         "rank": 7,
         "rate": 4.8
       },
@@ -870,11 +870,11 @@
       },
       "Ash": {
         "rank": 17,
-        "rate": 2.7
+        "rate": 2.6
       },
       "Axle": {
         "rank": 18,
-        "rate": 2.6
+        "rate": 2.5
       },
       "Seer": {
         "rank": 19,
@@ -886,19 +886,19 @@
       },
       "Wattson": {
         "rank": 21,
-        "rate": 2.2
+        "rate": 2.3
       },
       "Crypto": {
         "rank": 22,
-        "rate": 1.6
-      },
-      "Horizon": {
-        "rank": 23,
         "rate": 1.5
       },
       "Rampart": {
+        "rank": 23,
+        "rate": 1.5
+      },
+      "Horizon": {
         "rank": 24,
-        "rate": 1.4
+        "rate": 1.5
       },
       "Catalyst": {
         "rank": 25,
@@ -906,7 +906,7 @@
       },
       "Newcastle": {
         "rank": 26,
-        "rate": 1.1
+        "rate": 1.2
       },
       "Bloodhound": {
         "rank": 27,
@@ -924,7 +924,7 @@
       },
       "Mad Maggie": {
         "rank": 2,
-        "rate": 9.2
+        "rate": 9.1
       },
       "Octane": {
         "rank": 3,
@@ -948,37 +948,37 @@
       },
       "Vantage": {
         "rank": 8,
-        "rate": 4.2
+        "rate": 4.3
       },
       "Lifeline": {
         "rank": 9,
-        "rate": 4.0
+        "rate": 4.1
       },
       "Fuse": {
         "rank": 10,
         "rate": 3.5
       },
-      "Alter": {
-        "rank": 11,
-        "rate": 3.3
-      },
       "Conduit": {
+        "rank": 11,
+        "rate": 3.2
+      },
+      "Alter": {
         "rank": 12,
         "rate": 3.2
       },
       "Sparrow": {
         "rank": 13,
-        "rate": 2.9
+        "rate": 3.0
       },
       "Gibraltar": {
         "rank": 14,
-        "rate": 2.7
-      },
-      "Seer": {
-        "rank": 15,
-        "rate": 2.7
+        "rate": 2.8
       },
       "Caustic": {
+        "rank": 15,
+        "rate": 2.6
+      },
+      "Seer": {
         "rank": 16,
         "rate": 2.6
       },
@@ -990,11 +990,11 @@
         "rank": 18,
         "rate": 2.2
       },
-      "Ash": {
+      "Valkyrie": {
         "rank": 19,
         "rate": 1.9
       },
-      "Valkyrie": {
+      "Ash": {
         "rank": 20,
         "rate": 1.9
       },
@@ -1034,19 +1034,19 @@
     "diamond": {
       "Pathfinder": {
         "rank": 1,
-        "rate": 18.3
+        "rate": 18.1
       },
       "Loba": {
         "rank": 2,
-        "rate": 11.5
+        "rate": 11.3
       },
       "Mad Maggie": {
         "rank": 3,
-        "rate": 9.5
+        "rate": 9.3
       },
       "Revenant": {
         "rank": 4,
-        "rate": 8.2
+        "rate": 8.1
       },
       "Octane": {
         "rank": 5,
@@ -1056,17 +1056,17 @@
         "rank": 6,
         "rate": 5.5
       },
-      "Alter": {
-        "rank": 7,
-        "rate": 3.9
-      },
       "Wraith": {
+        "rank": 7,
+        "rate": 3.8
+      },
+      "Alter": {
         "rank": 8,
-        "rate": 3.7
+        "rate": 3.8
       },
       "Gibraltar": {
         "rank": 9,
-        "rate": 3.0
+        "rate": 3.1
       },
       "Conduit": {
         "rank": 10,
@@ -1078,43 +1078,43 @@
       },
       "Lifeline": {
         "rank": 12,
-        "rate": 2.2
+        "rate": 2.3
       },
       "Sparrow": {
         "rank": 13,
         "rate": 2.2
       },
-      "Seer": {
+      "Vantage": {
         "rank": 14,
         "rate": 2.2
       },
-      "Vantage": {
+      "Seer": {
         "rank": 15,
-        "rate": 2.1
+        "rate": 2.2
       },
       "Horizon": {
         "rank": 16,
         "rate": 1.7
       },
-      "Caustic": {
+      "Fuse": {
         "rank": 17,
-        "rate": 1.6
+        "rate": 1.7
       },
-      "Wattson": {
+      "Caustic": {
         "rank": 18,
         "rate": 1.6
       },
-      "Fuse": {
+      "Wattson": {
         "rank": 19,
         "rate": 1.6
       },
       "Valkyrie": {
         "rank": 20,
-        "rate": 1.4
+        "rate": 1.5
       },
       "Crypto": {
         "rank": 21,
-        "rate": 1.3
+        "rate": 1.4
       },
       "Catalyst": {
         "rank": 22,
@@ -1148,15 +1148,15 @@
     "masters": {
       "Pathfinder": {
         "rank": 1,
-        "rate": 19.5
+        "rate": 20.3
       },
       "Loba": {
         "rank": 2,
-        "rate": 17.5
+        "rate": 17.3
       },
       "Revenant": {
         "rank": 3,
-        "rate": 12.6
+        "rate": 12.3
       },
       "Octane": {
         "rank": 4,
@@ -1164,15 +1164,15 @@
       },
       "Mad Maggie": {
         "rank": 5,
-        "rate": 6.3
+        "rate": 5.7
       },
-      "Bangalore": {
+      "Horizon": {
         "rank": 6,
         "rate": 3.9
       },
-      "Horizon": {
+      "Bangalore": {
         "rank": 7,
-        "rate": 3.8
+        "rate": 3.9
       },
       "Alter": {
         "rank": 8,
@@ -1180,23 +1180,23 @@
       },
       "Gibraltar": {
         "rank": 9,
-        "rate": 3.1
+        "rate": 3.0
       },
       "Wraith": {
         "rank": 10,
-        "rate": 2.9
-      },
-      "Axle": {
-        "rank": 11,
-        "rate": 1.7
+        "rate": 2.8
       },
       "Vantage": {
+        "rank": 11,
+        "rate": 1.8
+      },
+      "Axle": {
         "rank": 12,
         "rate": 1.7
       },
       "Seer": {
         "rank": 13,
-        "rate": 1.5
+        "rate": 1.6
       },
       "Crypto": {
         "rank": 14,
@@ -1204,7 +1204,7 @@
       },
       "Conduit": {
         "rank": 15,
-        "rate": 1.2
+        "rate": 1.3
       },
       "Sparrow": {
         "rank": 16,
@@ -1216,39 +1216,39 @@
       },
       "Valkyrie": {
         "rank": 18,
-        "rate": 1.2
+        "rate": 1.1
       },
       "Catalyst": {
         "rank": 19,
-        "rate": 0.8
+        "rate": 0.9
       },
       "Caustic": {
         "rank": 20,
-        "rate": 0.7
-      },
-      "Fuse": {
-        "rank": 21,
         "rate": 0.6
       },
       "Ash": {
-        "rank": 22,
+        "rank": 21,
         "rate": 0.6
       },
       "Wattson": {
+        "rank": 22,
+        "rate": 0.6
+      },
+      "Newcastle": {
         "rank": 23,
         "rate": 0.5
       },
-      "Mirage": {
+      "Fuse": {
         "rank": 24,
-        "rate": 0.4
+        "rate": 0.5
       },
-      "Newcastle": {
+      "Mirage": {
         "rank": 25,
-        "rate": 0.4
+        "rate": 0.5
       },
       "Rampart": {
         "rank": 26,
-        "rate": 0.3
+        "rate": 0.4
       },
       "Bloodhound": {
         "rank": 27,
@@ -1261,16 +1261,16 @@
     }
   },
   "baseline_dates": {
-    "gold": "2026-12-26",
-    "platinum": "2026-12-26",
-    "diamond": "2026-12-26",
-    "masters": "2026-12-26"
+    "gold": "2026-12-27",
+    "platinum": "2026-12-27",
+    "diamond": "2026-12-27",
+    "masters": "2026-12-27"
   },
   "highlights": {
     "gap": {
       "legend": "Loba",
       "gold": 4.9,
-      "masters": 17.3
+      "masters": 16.8
     },
     "weekly": {}
   }
